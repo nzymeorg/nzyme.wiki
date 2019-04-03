@@ -11,4 +11,11 @@ For more guidance, please select the exact alert type:
 
 ### UNEXPECTED_SSID
 
+One of our access points is advertising an unexpected SSID (network).
+
+For more guidance, please select the exact alert type:
+
+* [[UNEXPECTED_BEACON_SSID|Alert Guidance: UNEXPECTED_BEACON_SSID]]
+* [[UNEXPECTED_PROBERESP_SSID|Alert Guidance: UNEXPECTED_PROBERESP_SSID]]
+
 ### CRYPTO_DROP
