@@ -19,3 +19,9 @@ For more guidance, please select the exact alert type:
 * [[UNEXPECTED_PROBERESP_SSID|Alert Guidance: UNEXPECTED_PROBERESP_SSID]]
 
 ### CRYPTO_DROP
+
+One of our networks is advertised without WPA2 security even though we expect it to use WPA2.
+
+See:
+
+* [[CRYPTO_DROP|Alert Guidance: CRYPTO_DROP]]
