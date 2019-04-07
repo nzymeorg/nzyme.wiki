@@ -10,7 +10,7 @@ The system is running and not currently in the process of shutting down.
 
 ### TRAINING
 
-The system is in training state. During this state, it's internal models are gathering baseline data and alerts some alerts are not active until the training phase is over.
+The system is in training state. During this state, it's internal models are gathering baseline data that help to find anomalies later. Some alerts are not active until the training phase is over.
 
 The duration of the training phase is configured in your `nzyme.conf` at `general/alerting/training_period_seconds`.
 
