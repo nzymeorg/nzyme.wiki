@@ -18,6 +18,14 @@ For more guidance, please select the exact alert type:
 * [[UNEXPECTED_BEACON_SSID|Alert Guidance: UNEXPECTED_BEACON_SSID]]
 * [[UNEXPECTED_PROBERESP_SSID|Alert Guidance: UNEXPECTED_PROBERESP_SSID]]
 
+### UNEXPECTED_CHANNEL
+
+One of our networks is advertised on an unexpected WiFi channel.
+
+See:
+
+* [[UNEXPECTED_CHANNEL|Alert Guidance: UNEXPECTED_CHANNEL]]
+
 ### CRYPTO_DROP
 
 One of our networks is advertised without WPA2 security even though we expect it to use WPA2.
