@@ -33,3 +33,7 @@ One of our networks is advertised without WPA2 security even though we expect it
 See:
 
 * [[CRYPTO_DROP|Alert Guidance: CRYPTO_DROP]]
+
+### UNEXPECTED_FINGERPRINT
+
+* [[UNEXPECTED_FINGERPRINT] Alert Guidance: UNEXPECTED_FINGERPRINT]
