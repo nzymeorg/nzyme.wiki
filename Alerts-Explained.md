@@ -26,13 +26,13 @@ See:
 
 * [[UNEXPECTED_CHANNEL|Alert Guidance: UNEXPECTED_CHANNEL]]
 
-### CRYPTO_DROP
+### CRYPTO_CHANGE
 
-One of our networks is advertised without WPA2 security even though we expect it to use WPA2.
+One of our networks is advertised with unexpected security settings.
 
 See:
 
-* [[CRYPTO_DROP|Alert Guidance: CRYPTO_DROP]]
+* [[CRYPTO_CHANGE|Alert Guidance: CRYPTO_CHANGE]]
 
 ### UNEXPECTED_FINGERPRINT
 
