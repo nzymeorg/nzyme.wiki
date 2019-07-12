@@ -1,1 +1,1 @@
-**IRC:** Join #nzyme on FreeNode for help or create an issue on GitHub for bugs and feature requests.
+Join #nzyme on FreeNode for help or create an issue on GitHub for bugs and feature requests.
