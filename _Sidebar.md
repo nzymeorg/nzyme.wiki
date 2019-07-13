@@ -1,6 +1,7 @@
 * [[Home|Home]]
 * [[Installation|Installation]]
 * [[Configuration|Configuration]]
+* [[Getting Started|Getting Started]]
 * [[Alerting|Alerting]]
   * [[Available Alert Types|Available Alert Types]]
 * [[Fingerprinting|Fingerprinting]]
