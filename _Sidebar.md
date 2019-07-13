@@ -1,5 +1,5 @@
 * [[Home|Home]]
 * [[Alerting|Alerting]]
-  * [[Available Alerts|Alerts Explained]]
+  * [[Available Alerts|Available Alerts]]
 * [[Fingerprinting|Fingerprinting]]
 * [[System Status|System Status Explained]]
