@@ -15,4 +15,4 @@ Nzyme is shipping with field-tested default values that define how the signal an
 * `anomaly_alert_trigger_ratio` (default: `0.8`)
   * Ratio of how many signals during the `anomaly_alert_lookback_minutes` time frame have to have violated the signal index threshold for a `SIGNAL_ANOMALY` alert to trigger. Example: If we look at the last `3` minutes and configured a ratio of `0.8`, then 80% of the last 3 minutes have to have violated the signal index threshold for a `SIGNAL_ANOMALY` alert to trigger. **Fine-tune this if you have a certain amount of out-of-bounds states during normal operations**.
 
-These variables are part of the `tuning_parameters` section of your nzyme configuration file.
+These variables are part of the `tuning_parameters` section of your [nzyme configuration file](https://go.nzyme.org/example-config-file).
