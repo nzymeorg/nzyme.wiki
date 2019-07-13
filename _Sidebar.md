@@ -1,4 +1,4 @@
-* Home
+* [Home](wiki)
 * Alerting
   * Alerts Explained
 * Fingerprinting
