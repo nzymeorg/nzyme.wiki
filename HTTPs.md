@@ -68,8 +68,6 @@ rm pkcs5-plain.pem
 
 ## Configuring nzyme
 
-Please create a GitHub issue if you should get stuck somehwere or something doesn't seem to work. There are many key and certificate formats out there and we might be able with converting them.
-
 No matter if your certificate is self-signed or not, you should have a `cert` and a `key` file now. All you have to do is to enable TLS and point nzyme to the two files:
 
 ```
@@ -85,3 +83,7 @@ interfaces: {
 Note that the `rest_listen_uri` and `http_external_uri` changed to use HTTPs. If you forget to do this, nzyme will complain and refuse to start up.
 
 Start up nzyme with the new configuration and you should be able to access it via HTTPs.
+
+## Need help?
+
+Please create a GitHub issue if you should get stuck somewhere or something doesn't seem to work. There are many key and certificate formats out there and we might be able to help with converting them and then add the instructions to this page.
