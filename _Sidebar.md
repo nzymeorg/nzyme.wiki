@@ -1,7 +1,7 @@
 * [[Home|Home]]
 * [[Installation|Installation]]
 * [[Configuration|Configuration]]
-  * [[HTTPs]|HTTPs]
+  * [[HTTPs|HTTPs]]
 * [[Getting Started|Getting Started]]
 * [[Alerting|Alerting]]
   * [[Available Alert Types|Available Alert Types]]
