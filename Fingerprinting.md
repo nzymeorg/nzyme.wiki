@@ -23,6 +23,8 @@ The two frame types used to advertise WiFi networks (`beacon` and `probe-respons
 
 The individual information in the "Tagged Parameters" differs wildly based on the used hardware/chipset and configuration of the access point.
 
+[[images/fingerprinting_taggedparams_wireshark.png]]
+
 Nzyme picks information from the "Tagged Parameters" that does not change during the operation of a wireless network. (but might change if you switch out hardware or change the access point configuration)
 
 Currently, the considered information elements are:
