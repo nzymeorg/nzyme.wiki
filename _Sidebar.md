@@ -2,6 +2,7 @@
 * [[Installation|Installation]]
 * [[Configuration|Configuration]]
   * [[HTTPs|HTTPs]]
+* [[Authentication|Authentication]]
 * [[Getting Started|Getting Started]]
 * [[Alerting|Alerting]]
   * [[Available Alert Types|Available Alert Types]]
