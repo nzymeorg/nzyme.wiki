@@ -4,6 +4,7 @@
   * [[HTTPs|HTTPs]]
 * [[Authentication|Authentication]]
 * [[Getting Started|Getting Started]]
+* [[Web Interface|Web Interface]]
 * [[Fingerprinting|Fingerprinting]]
 * [[Alerting|Alerting]]
   * [[Available Alert Types|Available Alert Types]]
