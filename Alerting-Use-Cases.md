@@ -6,6 +6,14 @@ The classic use-case for nzyme is to monitor the integrity of your WiFi networks
 
 After you define what your network looks like (access point BSSIDs, channels, beacon frequencies, fingerprints) nzyme alerts you whenever it observes a deviation from that state.
 
+## Threat Landscape Monitoring
+
+One of the first stages of an attack on your WiFi networks will most likely be the reconnaissance (recon) phase. In this phase, the attacker scans the 802.11 frequencies to gain an overview of access points, clients, device relationships and settings.
+
+The [[KNOWN_BANDIT_FINGERPRINT|Alert Guidance: KNOWN_BANDIT_FINGERPRINT]] alert can detect several popular WiFi attack platforms and toolkits the moment they become active and are in range. This detection works even before they start interacting with your networks.
+
+In short, nzyme lights up light a Christmas tree the moment someone turns on a WiFi Pineapple, deauther or wifiphisher.
+
 ## The Cuckoo's Egg
 
 Imagine you have identified a rogue access point but it disappeared before you were able to track it down. The rogue access point could be someone setting up their own access point because the corporate WiFi is *too slow*, a penetration tester or a real attacker.
