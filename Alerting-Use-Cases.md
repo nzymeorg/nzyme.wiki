@@ -1,6 +1,10 @@
+This page is meant to give some inspiration and also to point out the obvious as well as some more specialized use-cases for alerting in nzyme.
+
 ## WiFi Integrity Monitoring
 
+The classic use-case for nzyme is to monitor the integrity of your WiFi networks.  Integrity means that only devices you own and configure are serving all the devices and endpoints that connect to it. The moment an attacker lures your employees into an access point under her control, the flood gates for all kinds of attacks ranging from wiretapping to phishing are open.
 
+After you define what your network looks like (access point BSSIDs, channels, beacon frequencies, fingerprints) nzyme alerts you whenever it observes a deviation from that state.
 
 ## The Cuckoo's Egg
 
