@@ -7,5 +7,6 @@
 * [[Alerting|Alerting]]
   * [[Available Alert Types|Available Alert Types]]
   * [[Deception/Traps|Deception/Traps]]
+  * [[Alerting Use-Cases|Alerting Use-Cases]]
 * [[Fingerprinting|Fingerprinting]]
 * [[System Status|System Status Explained]]
