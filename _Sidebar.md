@@ -5,6 +5,7 @@
 * [[Authentication|Authentication]]
 * [[Getting Started|Getting Started]]
 * [[Alerting|Alerting]]
+  * [[Deception/Traps|Deception/Traps]]
   * [[Available Alert Types|Available Alert Types]]
 * [[Fingerprinting|Fingerprinting]]
 * [[System Status|System Status Explained]]
