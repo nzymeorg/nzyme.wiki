@@ -1,5 +1,7 @@
 ## WiFi Integrity Monitoring
 
+
+
 ## The Cuckoo's Egg
 
 Imagine you have identified a rogue access point but it disappeared before you were able to track it down. The rogue access point could be someone setting up their own access point because the corporate WiFi is *too slow*, a penetration tester or a real attacker.
