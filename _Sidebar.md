@@ -5,7 +5,7 @@
 * [[Authentication|Authentication]]
 * [[Getting Started|Getting Started]]
 * [[Fingerprinting|Fingerprinting]]
-* Alerting|Alerting
+* [[Alerting|Alerting]]
   * [[Available Alert Types|Available Alert Types]]
   * [[Deception/Traps|Deception/Traps]]
   * [[Alerting Use-Cases|Alerting Use-Cases]]
