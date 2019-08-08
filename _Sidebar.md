@@ -3,6 +3,7 @@
 * [[Installation|Installation]]
 * [[Configuration|Configuration]]
   * [[HTTPs|HTTPs]]
+* [[Channel Hopping|Channel Hopping]]
 * [[Authentication|Authentication]]
 * [[Getting Started|Getting Started]]
 * [[Web Interface|Web Interface]]
