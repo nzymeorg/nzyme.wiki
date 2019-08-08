@@ -1,4 +1,5 @@
 * [[Home|Home]]
+* [Requirements|Requirements]
 * [[Installation|Installation]]
 * [[Configuration|Configuration]]
   * [[HTTPs|HTTPs]]
