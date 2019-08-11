@@ -2,7 +2,7 @@ Everything you need is available from Amazon Prime and is not very expensive. Th
 
 ## A little bit of experience with Linux and WiFi security
 
-This documentation assumes that you have a basic understanding of Linux and it's command line interface. Nzyme itself assumes that you have a basic level of understanding of how WiFi networks work and what the security channels are. Lennart gave a talk about a previous release of nzyme at Derbycon 2017 that includes an introduction to WiFi security: https://www.youtube.com/watch?v=bi12FkXghmo
+This documentation assumes that you have a basic understanding of Linux and it's command line interface. Nzyme itself assumes that you have a basic level of understanding of how WiFi networks work and what the security challenges are. Lennart gave a talk about a previous release of nzyme at Derbycon 2017 that includes an introduction to WiFi security: https://www.youtube.com/watch?v=bi12FkXghmo
 
 ## One or more WiFi adapters that support monitor mode on your operating system.
 
