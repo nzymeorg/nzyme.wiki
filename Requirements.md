@@ -1,5 +1,9 @@
 Everything you need is available from Amazon Prime and is not very expensive. There even is a good chance you have the parts around already.
 
+## A little bit of experience with Linux and WiFi security
+
+This documentation assumes that you have a basic understanding of Linux and it's command line interface. Nzyme itself assumes that you have a basic level of understanding of how WiFi networks work and what the security channels are. Lennart gave a talk about a previous release of nzyme at Derbycon 2017 that includes an introduction to WiFi security: https://www.youtube.com/watch?v=bi12FkXghmo
+
 ## One or more WiFi adapters that support monitor mode on your operating system.
 
 The most important component is one (or more) WiFi adapters that support monitor mode. Monitor mode is the special state of a WiFi adapter that makes it read and report all 802.11 frames and not only certain management frames or frames of a network it is connected to. You could also call this mode *sniffing mode*: The adapter just spits out everything it sees on the channel it is tuned to.
@@ -17,9 +21,9 @@ If you have another one that supports monitor mode, you can use that one. Nzyme 
 
 ## A small computer to run nzyme on.
 
-I recommend to run nzyme on a Raspberry Pi 3 Model B. This is pretty much the reference architecture, because that is what I run it on. A Raspberry Pi 3 Model B running Nzyme with three WiFi adapters in monitor mode has about 25% CPU utilization in the busy frequencies of Downtown Houston, TX.
+I recommend to run nzyme on a Raspberry Pi 4 with 4 GB of RAM. A field test at DEF CON 27 (>200 access points and >2,500 devices in reach) with 3 ALFA network adapters showed that it can handle running nzyme at about 60-70% CPU load and plenty of memory to spare. Less busy environments also run fine on the Raspberry Pi 3 models.
 
-In the end, it shouldn’t really matter what you run it on, but the docs and guides will most likely refer to a Raspberry Pi with a Raspbian on it.
+In the end, it shouldn’t really matter what you run it on, but the docs and guides will most likely refer to a Raspberry Pi with a Raspbian distribution running on it.
 
 ## Optional: A Graylog setup
 
