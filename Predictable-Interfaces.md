@@ -1,7 +1,10 @@
 The interface names `wlan0`, `wlan1` etc are not always deterministic. Sometimes they can change after a reboot and suddenly nzyme will attempt to use the onboard WiFi chip that does not support monitor mode. To avoid this problem, you can *pin* interface names by MAC address. I like to rename the onboard chip to `wlanBoard` to avoid accidental usage.
 
+## Debian/Raspbian Stretch and later
 
-**IMPORTANT NOTE:** Starting with Debian/Raspbian Stretch (late 2017), `udev` started to assign predictable network interface names by default. To enable this on Raspbian, you only have to delete the `/etc/systemd/network/99-default.link` symlink and restart your Raspberry Pi. After this, you'll see a predictable naming scheme that includes the MAC address of the device. For example, my previously named `wlan0` is now always `wlxx00c0ca95683b`. **Do this and skip all following steps for renaming network interfaces if you are on Debian/Raspbian Stretch.** (You can find out your version like this: `cat /etc/os-release`)
+Starting with Debian/Raspbian Stretch (late 2017), `udev` started to assign predictable network interface names by default. To enable this on Raspbian, you only have to delete the `/etc/systemd/network/99-default.link` symlink and restart your Raspberry Pi. After this, you'll see a predictable naming scheme that includes the MAC address of the device. For example, my interface that was previously named `wlan0` or `wlan1` is now always `wlxx00c0ca95683b`. **Do this and skip all following steps for renaming network interfaces if you are on Debian/Raspbian Stretch.** 
+
+## Older or other distributions
 
 This is what `ifconfig` looks like with no external WiFi adapters plugged in.
 
@@ -36,7 +39,7 @@ wlan0     Link encap:Ethernet  HWaddr b8:27:eb:5a:5b:81
 
 In this case `wlan0` is the onboard WiFi chip that we want to rename to `wifiBoard`.
 
-Open the file `/lib/udev/rules.d/75-persistent-net-generator.rules` and add `wlan*` to the device name whitelist:
+Open the file `/lib/udev/rules.d/75-persistent-net-generator.rules` (the exact file name might be different in your case) and add `wlan*` to the device name whitelist:
 
 ```
 # device name whitelist
@@ -44,7 +47,7 @@ KERNEL!="wlan*|ath*|msh*|ra*|sta*|ctc*|lcs*|hsi*", \
                                         GOTO="persistent_net_generator_end"
 ```
 
-Reboot the system. After it is back up, open `/etc/udev/rules.d/70-persistent-net.rules` and change the `NAME` variable:
+Reboot the system. After it is back up, open `/etc/udev/rules.d/70-persistent-net.rules` (the exact file name might be different in your case) and change the `NAME` variable:
 
 ```
 SUBSYSTEM=="net", ACTION=="add", DRIVERS=="?*", ATTR{address}=="b8:27:eb:5a:5b:81", ATTR{dev_id}=="0x0", ATTR{type}=="1", KERNEL=="wlan*", NAME="wlanBoard"
