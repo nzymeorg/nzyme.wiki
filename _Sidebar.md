@@ -12,5 +12,6 @@
   * [[Available Alert Types|Available Alert Types]]
   * [[Deception/Traps|Deception/Traps]]
   * [[Alerting Use-Cases|Alerting Use-Cases]]
+  * [[Notifications]]
 * [[WiFi Threat Hunting|WiFi Threat Hunting]]
 * [[System Status|System Status Explained]]
