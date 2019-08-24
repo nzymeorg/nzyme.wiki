@@ -40,8 +40,29 @@ $ python --version
 Python 2.7.16
 ```
 
-That's it! All pre-requisites are installed and we can get started with the actual installation of nzyme.
+### Installing PostgreSQL and creating a database
 
+We'll use PostgreSQL to store some state and statistical information.
+
+Start by installing PostgreSQL:
+
+```
+sudo apt install postgresql
+```
+
+After PostgreSQL is installed, we have to create a database and a user for nzyme:
+
+```
+$ sudo -u postgres psql
+$ psql
+create database nzyme;
+create user nzyme with encrypted password 'YOUR_PASSWORD_HERE';
+grant all privileges on database nzyme to nzyme;
+```
+
+Exit with `Ctrl+d`. Write down the database name, username and password. You will need it later in the nzyme configuration file.
+
+That's it! All pre-requisites are installed and we can get started with the actual installation of nzyme.
 
 # TODO
 
@@ -100,31 +121,10 @@ Beaconing networks:                17 (last 60s)
 18:14:05.404 [statistics-0] INFO  horse.wtf.nzyme.Main -  
 ```
 
-### Installing PostgreSQL and creating a database
-
-```
-sudo apt install postgresql
-```
-
-```
-sudo -u postgres psql
-```
-
-```
-create database nzyme;
-create user nzyme with encrypted password 'YOUR_PASSWORD_HERE';
-grant all privileges on database nzyme to nzyme;
-```
-
-Exit with `Ctrl+d`. Write down the database name, username and password. 
-You will need it later in the nzyme configuration file.
-
-
 ```
 $ sudo setcap cap_net_raw,cap_net_admin=eip /usr/lib/jvm/java-XXXXXX-openjdk-XXXXXX/jre/bin/java
 $ sudo setcap cap_net_raw,cap_net_admin=eip /usr/bin/python2.7
 ```
-
 
 ```
 $ sudo visudo
@@ -132,6 +132,3 @@ $ sudo visudo
 # Add this line BELOW the "%sudo   ALL=(ALL:ALL) ALL" line:
 your_username   ALL=(ALL:ALL) NOPASSWD: /sbin/iwconfig
 ``` 
-***
-
-***
