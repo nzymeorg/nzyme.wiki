@@ -7,31 +7,43 @@ A few general things to know before you get started:
 * Nzyme works well with both the OpenJDK or the Oracle JDK and requires at least Java 8. The OpenJDK comes directly out of the Raspbian package repositories so you should use it.
 * Wifi adapters can draw quite some current and I have seen Raspberry Pis shut down when connecting more than 3 ALFA adapters. Consider this before buying tons of adapters.
 * Some Linux distributions will try to manage the network adapters for you and interfere with nzyme. For example, on Ubuntu, you have to disable your WiFi adapters in the `unmanaged-devices` section of your `NetworkManager` configuration. There is plenty of documentation for this available and I will not duplicate it. **I also did not encounter this on any Raspbian based Raspberry Pi yet.** 
-* This guide assumes that you have hardened your Raspberry Pi. It does not talk about changing default passwords, local firewalls, etc.
+* This guide assumes that you have hardened your Raspberry Pi and went through the standard configuration like time zone, locales, etc.dd$y
 
 ***
 
 ## Installation and configuration on a Raspberry Pi
 
-This guide assumes that you are starting with a fresh image of [Raspbian Buster Lite](https://www.raspberrypi.org/downloads/raspbian/) as operating system.
+This guide assumes that you are starting with a fresh image of [Raspbian Buster Lite](https://www.raspberrypi.org/downloads/raspbian/) as operating system. We are using three USB WiFi adapters in this guide but you can also just start with one and skip the multi-monitor probe and trap parts of this guide. 
 
 #### Install pre-requisites
 
 Install Java and verify it is available. Note that the exact revision and build does not matter.
 
 ```
-$ sudo apt install openjdk-8-jre
+$ sudo apt update && sudo apt install openjdk-8-jre-headless
 $ java -version
-openjdk version "1.8.0_40-internal"
-OpenJDK Runtime Environment (build 1.8.0_40-internal-b04)
-OpenJDK Zero VM (build 25.40-b08, interpreted mode)
+openjdk version "1.8.0_212"
+OpenJDK Runtime Environment (build 1.8.0_212-8u212-b01-1+rpi1-b01)
+OpenJDK Client VM (build 25.212-b01, mixed mode)
 ```
 
-Also install `libpcap`:
+Also install `libpcap`. We will use this library to interface with your WiFi adapters.
 
 ```
 $ sudo apt install libpcap0.8
 ```
+
+We need Python for the package injection used during deception trap execution. It should be pre-installed but please double check like this:
+
+```
+$ python --version
+Python 2.7.16
+```
+
+That's it! All pre-requisites are installed and we can get started with the actual installation of nzyme.
+
+
+# TODO
 
 #### Download and configure
 
@@ -57,7 +69,7 @@ Now enable the `nzyme` service to make it start on boot of the Raspberry Pi:
 $ sudo systemctl enable nzyme
 ```
 
-Because we are not rebooting, we have to start the service manually for once:
+Because we are not rebooting, we have to start the service manually once:
 
 ```
 $ sudo systemctl start nzyme
