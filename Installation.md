@@ -72,8 +72,6 @@ To make the configuration of nzyme easier, it is recommended to configure [[Pred
 
 That's it! All pre-requisites are installed and we can get started with the actual installation of nzyme.
 
-# TODO
-
 #### Download and configure
 
 Download the most recent Debian package (`.DEB`) from the [Releases](https://github.com/lennartkoopmann/nzyme/releases) page.
@@ -90,7 +88,7 @@ Copy the automatically installed config file:
 $ sudo cp /etc/nzyme/nzyme.conf.example /etc/nzyme/nzyme.conf
 ```
 
-Change the parameters in the config file to adapt to your WiFi adapters, Graylog GELF input (See *What do I need to run it? -> A Graylog setup* and use-case. The file should be fairly well documented and self-explanatory.
+The parameters in the configuration file *should* be self-explanatory for initial start up of nzyme. Please open an issue for anything that is too confusing or unclear. After you finished the installation, head over to the [[Configuration|Configuration]] page for fine-tuning and setting up of alerts, etc. 
 
 Now enable the `nzyme` service to make it start on boot of the Raspberry Pi:
 
