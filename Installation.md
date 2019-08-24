@@ -7,6 +7,7 @@ A few general things to know before you get started:
 * Nzyme works well with both the OpenJDK or the Oracle JDK and requires at least Java 8. The OpenJDK comes directly out of the Raspbian package repositories so you should use it.
 * Wifi adapters can draw quite some current and I have seen Raspberry Pis shut down when connecting more than 3 ALFA adapters. Consider this before buying tons of adapters.
 * Some Linux distributions will try to manage the network adapters for you and interfere with nzyme. For example, on Ubuntu, you have to disable your WiFi adapters in the `unmanaged-devices` section of your `NetworkManager` configuration. There is plenty of documentation for this available and I will not duplicate it. **I also did not encounter this on any Raspbian based Raspberry Pi yet.** 
+* This guide assumes that you have hardened your Raspberry Pi. It does not talk about changing default passwords, local firewalls, etc.
 
 ***
 
