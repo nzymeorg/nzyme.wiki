@@ -2,25 +2,21 @@
 
 A few general things to know before you get started:
 
-* Success will highly depend on how well supported your WiFi adapters and drivers are. Use the [[recommended adapters|Requirements]] for best results. You can get them from Amazon Prime and have them ready in one or two days.
+* Success will highly depend on how well supported your WiFi adapters and drivers are. You have to be able to configure the adapters into [monitor mode](https://en.wikipedia.org/wiki/Monitor_mode) and for the nzyme deception techniques they also have to support [packet injection](https://en.wikipedia.org/wiki/Packet_injection). The onboard WiFi chips of recent Raspberry Pi models can be put into monitor mode with the alternative [nexmon](https://github.com/seemoo-lab/nexmon) driver. The problem is, that the onboard antenna is not very good. Use the [[recommended adapters|Requirements]] for best results. You can get them from Amazon Prime and have them ready in one or two days.
 * At least on OSX, your adapter will not switch channels when already connected to a network. Make sure to disconnect from networks before using nzyme with the on-board WiFi adapter. On other systems, switching to monitor mode should disconnect the adapter from a possibly connected network.
-* Nzyme works well with both the OpenJDK or the Oracle JDK and requires Java 8. 
+* Nzyme works well with both the OpenJDK or the Oracle JDK and requires at least Java 8. The OpenJDK comes directly out of the Raspbian package repositories so you should use it.
 * Wifi adapters can draw quite some current and I have seen Raspberry Pis shut down when connecting more than 3 ALFA adapters. Consider this before buying tons of adapters.
 * Some Linux distributions will try to manage the network adapters for you and interfere with nzyme. For example, on Ubuntu, you have to disable your WiFi adapters in the `unmanaged-devices` section of your `NetworkManager` configuration. There is plenty of documentation for this available and I will not duplicate it. **I also did not encounter this on any Raspbian based Raspberry Pi yet.** 
 
-
-
-# XXX TODO
 ***
 
 ## Installation and configuration on a Raspberry Pi
 
+This guide assumes that you are starting with a fresh image of [Raspbian Buster Lite](https://www.raspberrypi.org/downloads/raspbian/) as operating system.
 
-#### Requirements
+#### Install pre-requisites
 
-The onboard WiFi chips of recent Raspberry Pi models can be put into monitor mode with the alternative [nexmon](https://github.com/seemoo-lab/nexmon) driver. The problem is, that the onboard antenna is not very good. If possible, use an external adapter that supports monitor mode instead.
-
-Make sure you have Java 7 or 8 installed:
+Install Java and verify it is available. Note that the exact revision and build does not matter.
 
 ```
 $ sudo apt install openjdk-8-jre
