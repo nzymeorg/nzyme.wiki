@@ -107,6 +107,8 @@ If the status shows something like `(code=exited, status=1/FAILURE)`, check the 
 
 $ tail -f /var/log/nzyme/nzyme.log
 
+If nzyme complains about not being able to read data or switch channels because of missing permissions, make sure to follow the configuration guide at [[System Permissions]]. (This is not required on Raspbian based systems)
+
 If it shows `active (running)`, you should be able to reach the web interface at the address that you configured 
 
 Log rotation is enabled by default. You can change logging and log rotation settings in `/etc/nzyme/log4j2-debian.xml`. 
