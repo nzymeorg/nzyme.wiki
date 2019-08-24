@@ -4,6 +4,7 @@
 * [[Configuration|Configuration]]
   * [[HTTPs|HTTPs]]
   * [[Predictable Interfaces]]
+  * [[System Permissions]]
 * [[Channel Hopping|Channel Hopping]]
 * [[Authentication|Authentication]]
 * [[Getting Started|Getting Started]]
