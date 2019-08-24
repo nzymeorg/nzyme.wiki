@@ -47,7 +47,14 @@ We'll use PostgreSQL to store some state and statistical information.
 Start by installing PostgreSQL:
 
 ```
-sudo apt install postgresql
+$ sudo apt install postgresql
+```
+
+Confirm it is installed and available:
+
+```
+$ psql --version
+psql (PostgreSQL) 11.5 (Raspbian 11.5-1+deb10u1)
 ```
 
 After PostgreSQL is installed, we have to create a database and a user for nzyme:
