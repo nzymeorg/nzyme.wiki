@@ -113,6 +113,8 @@ Log rotation is enabled by default. You can change logging and log rotation sett
 
 That's it! Now explore the rest of this documentation to learn what to do with a working nzyme setup. Congratulations!
 
+[[images/web_interface_login.png]]
+
 ---------------------------------
 
 ```
