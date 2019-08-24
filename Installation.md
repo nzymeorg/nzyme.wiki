@@ -61,13 +61,12 @@ After PostgreSQL is installed, we have to create a database and a user for nzyme
 
 ```
 $ sudo -u postgres psql
-$ psql
-create database nzyme;
-create user nzyme with encrypted password 'YOUR_PASSWORD_HERE';
-grant all privileges on database nzyme to nzyme;
+postgres=# create database nzyme;
+postgres=# create user nzyme with encrypted password 'YOUR_PASSWORD_HERE';
+postgres=# grant all privileges on database nzyme to nzyme;
 ```
 
-Exit with `Ctrl+d`. Write down the database name, username and password. You will need it later in the nzyme configuration file.
+Exit the `psql` shell with `Ctrl+d`. Write down the database name, username and password. You will need it later in the nzyme configuration file.
 
 That's it! All pre-requisites are installed and we can get started with the actual installation of nzyme.
 
