@@ -68,6 +68,8 @@ postgres=# grant all privileges on database nzyme to nzyme;
 
 Exit the `psql` shell with `Ctrl+d`. Write down the database name, username and password. You will need it later in the nzyme configuration file.
 
+To make the configuration of nzyme easier, it is recommended to configure [[Predictable Interfaces|Predictable-Interfaces]] at this point. Return to this installation guide after you confirmed that predictable interface names are working.
+
 That's it! All pre-requisites are installed and we can get started with the actual installation of nzyme.
 
 # TODO
