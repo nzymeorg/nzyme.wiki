@@ -15,3 +15,15 @@ $ echo -n secret | sha256sum
 The `-n` flag is crucial because it instructs `echo` to not add a new line or line break at the end of the string. If you left it out, the line break would become a part of the SHA256 sum, and your passwords would never match.
 
 See also: [[Authentication]]
+
+### `general.database_path`
+
+The connection string that describes how nzyme connects to the PostgreSQL database. A typical example looks like this:
+
+```
+database_path: "postgresql://localhost:5432/nzyme?user=nzyme&password=YOUR_PASSWORD"
+```
+
+In this case, nzyme is instructed to connect to a PostgreSQL server running on `localhost` at port 5432. The value `nzyme` behind the first `/` is the database name. The connection uses the URL parameters `user` and  `password` for authentication.
+
+Do you have other connection requirements? Open an issue, and we can potentially extend this documentation.
