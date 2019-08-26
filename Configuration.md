@@ -113,9 +113,9 @@ Here is an example that configures nzyme to use two WiFi adapters:
 ]
 ```
 
-In this case, we have the first adapter (interface name `wlx00c0ca971201` from `ifconfig`) hop through channels 1, 6 and 11, switching to a new channel every second. The second adapter (`wlx00c0ca546d6c`) is switching through the remaining 2.4 GHz channels. The reason we are splitting the channels up like this is that in North America, channels 1, 6 and 11 are not overlapping and preferred by many devices. We will simply catch the most frames this way. See also [List of WLAN Channels on Wikipedia](https://en.wikipedia.org/wiki/List_of_WLAN_channels).
+In this case, we have the first adapter (interface name `wlx00c0ca971201` from `ifconfig`) hop through channels 1, 6 and 11, switching to a new channel every second. The second adapter (`wlx00c0ca546d6c`) is switching through the remaining 2.4 GHz channels. The reason we are splitting the channels up like this is that in North America, channels 1, 6 and 11 are not overlapping and preferred by many devices. We catch the most frames this way. See also [List of WLAN Channels on Wikipedia](https://en.wikipedia.org/wiki/List_of_WLAN_channels).
 
-All adapters should support all 2.4 GHz channels. In practice, you will also want to monitor the 5 GHz spectrum (See [[Requirements]] to find a list of tested adapters and the spectrum they support) and you can find the support channel numbers like this:
+All adapters should support all 2.4 GHz channels. In practice, you  most likely also want to monitor the 5 GHz spectrum (See [[Requirements]] to find a list of tested adapters and the spectrum they support) and you can find the support channel numbers like this:
 
 ```
 $ iwlist wlan0 channel
@@ -162,3 +162,7 @@ channels: [1,2,3,54,56,102,104,112]
 ```
 
 Make sure that the user that runs nzyme is allowed to execute the `channel_hop_command` with `sudo` and without entering a password. See [[System Permissions]]. (This works on Raspbian based systems out of the box because `sudo` never requires a password for any command. Consider hardening the system.)
+
+Choosing the right channels and hop intervals is a bit of an art and depends on your environment. If you have one interface that hops over many channels, it only spends a little bit of time on each channel. If you leave out channels, you might miss important frames. By splitting up the channels across several interfaces, you can get smart with how much time nzyme spends on which channels. For example, if you don't run your networks on 5 GHz at all, you could have one interface hop across all 5 GHz channels and raise an alert if your network should ever appear (`UNEXPECTED_CHANNEL`). You won't need the high fidelity frame recording that multiple adapters would provide and can save money. Another adapter could monitor the legitimate 2.4 GHz frequencies and apply the rest of the nzyme alerting capabilities.
+
+Think about your environment, the threat model, and set up the `802_11_monitors` accordingly.
