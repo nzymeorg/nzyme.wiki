@@ -76,3 +76,16 @@ Note that you can also use a hostname here. You could set it to `https://nzyme.e
 ### `interfaces.use_tls`
 
 See [[HTTPs]]. (Same for `interfaces.tls_certificate_path` and `interfaces.tls_key_path`)
+
+### `graylog_uplinks`
+
+List of [Graylog](https://www.graylog.org/) GELF TCP input address and port tuples. Nzyme sends every received frame and raised alert to the defined Graylog instances.
+
+```
+graylog_uplinks: [
+  "graylog.example.org:13999"
+  "another-graylog-cluster.example.org:13999"
+]
+```
+
+See [[WiFi Threat Hunting]].
