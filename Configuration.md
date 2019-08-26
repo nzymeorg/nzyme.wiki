@@ -50,3 +50,9 @@ The deception functionality of nzyme uses Python, specifically the [scapy](https
   * It makes sense to change the way frames are crafted to circumvent future fingerprinting efforts of attackers or to adapt to specific hardware requirements.
 
 Nzyme ships with Python scripts compiled into its own `.jar` file. During runtime and before execution, the scripts are copied out of the `.jar` file and into the directory you specify in the `general.python.script_directory` directory using the `general.python.script_prefix` to avoid file name collisions. After this copy operation, the script is executed using the Python binary specified in `general.python.path`.
+
+### `general.versionchecks`
+
+If set to `true`, nzyme regularly checks if there is a more current stable release available and alerts you if this is the case. Currently, a positive check writes a log message to the nzyme log file, but in the future, new releases can also raise an alert visible in the web interface.
+
+Nzyme performs the check by requesting the version of the latest stable release from `http://versionchecks.nzyme.org/`.
