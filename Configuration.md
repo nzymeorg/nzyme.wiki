@@ -56,3 +56,19 @@ Nzyme ships with Python scripts compiled into its own `.jar` file. During runtim
 If set to `true`, nzyme regularly checks if there is a more current stable release available and alerts you if this is the case. Currently, a positive check writes a log message to the nzyme log file, but in the future, new releases can also raise an alert visible in the web interface.
 
 Nzyme performs the check by requesting the version of the latest stable release from `http://versionchecks.nzyme.org/`.
+
+### `interfaces.rest_listen_uri`
+
+This is the address that the REST API and web interface listens on. For example, if you set it to `http://172.16.0.100:22900/` it will attempt to bind on your local interface at `172.16.0.100` on port 22900 and serve HTTP requests. A local interface with the specified address must exist and you can't use a hostname.
+
+If you are running behind a load balancer or NAT, bind to the local address that the requests will eventually translate to and configure the `interfaces.http_external_uri` properly.
+
+### `interfaces.http_external_uri`
+
+This is the address that the browser will use to connect to the nzyme REST APIs.
+
+If you are accessing the nzyme web interface directly on the address that the web interface has bound to (`interfaces.rest_listen_uri`), you should set this to the same address as `interfaces.rest_listen_uri`.
+
+In case of a load balancer or NAT, set this variable to the address that your browser can reach. For example, if you are running nzyme on `172.16.0.100` but your workstation can only reach it via NAT at `93.184.216.34`, then this variable should be set to `http://93.184.216.34:22900`.
+
+Note that you can also use a hostname here. You could set it to `https://nzyme.example.org/`.
