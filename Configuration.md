@@ -166,3 +166,7 @@ Make sure that the user that runs nzyme is allowed to execute the `channel_hop_c
 Choosing the right channels and hop intervals is a bit of an art and depends on your environment. If you have one interface that hops over many channels, it only spends a little bit of time on each channel. If you leave out channels, you might miss important frames. By splitting up the channels across several interfaces, you can get smart with how much time nzyme spends on which channels. For example, if you don't run your networks on 5 GHz at all, you could have one interface hop across all 5 GHz channels and raise an alert if your network should ever appear (`UNEXPECTED_CHANNEL`). You won't need the high fidelity frame recording that multiple adapters would provide and can save money. Another adapter could monitor the legitimate 2.4 GHz frequencies and apply the rest of the nzyme alerting capabilities.
 
 Think about your environment, the threat model, and set up the `802_11_monitors` accordingly.
+
+### `802_11_networks`
+
+TODO
