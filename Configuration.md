@@ -72,3 +72,7 @@ If you are accessing the nzyme web interface directly on the address that the we
 In case of a load balancer or NAT, set this variable to the address that your browser can reach. For example, if you are running nzyme on `172.16.0.100` but your workstation can only reach it via NAT at `93.184.216.34`, then this variable should be set to `http://93.184.216.34:22900`.
 
 Note that you can also use a hostname here. You could set it to `https://nzyme.example.org/`.
+
+### `interfaces.use_tls`
+
+See [[HTTPs]]. (Same for `interfaces.tls_certificate_path` and `interfaces.tls_key_path`)
