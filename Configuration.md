@@ -40,3 +40,13 @@ With this flag set to `false`, nzyme does not download the list, and all vendor 
 Note that the initial download can take a while because the list is extensive. Nzyme does not start full operation until the list download finished or a timeout is reached.
 
 OUI stands for *organizationally unique identifier* and describes the first part of a MAC address. For example, in the MAC address `E0:33:8E:36:AC:FA`, the OUI is `E0:33:8E` and stands for Apple, Inc.
+
+### `general.python.*`
+
+The deception functionality of nzyme uses Python, specifically the [scapy](https://scapy.net/) library for two reasons:
+
+* Scapy has a very stable and reliable API that works with all tested adapters.
+* In the future, nzyme will allow to easily modify the way frames are crafted, and more people are familiar with Python than with Java.
+  * It makes sense to change the way frames are crafted to circumvent future fingerprinting efforts of attackers or to adapt to specific hardware requirements.
+
+Nzyme ships with Python scripts compiled into its own `.jar` file. During runtime and before execution, the scripts are copied out of the `.jar` file and into the directory you specify in the `general.python.script_directory` directory using the `general.python.script_prefix` to avoid file name collisions. After this copy operation, the script is executed using the Python binary specified in `general.python.path`.
