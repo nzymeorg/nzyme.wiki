@@ -89,3 +89,76 @@ graylog_uplinks: [
 ```
 
 See [[WiFi Threat Hunting]].
+
+### `802_11_monitors`
+
+This section describes what WiFi adapters you want to configure to listen for WiFi frames, which channels to use and how to hop between channels.
+
+Here is an example that configures nzyme to use two WiFi adapters:
+
+```
+802_11_monitors: [
+  {
+    device: wlx00c0ca971201
+    channels: [1,6,11]
+    channel_hop_command: "sudo /sbin/iwconfig {interface} channel {channel}"
+    channel_hop_interval: 1
+  }
+  {
+    device: wlx00c0ca546d6c
+    channels: [2,3,4,5,7,8,9,10]
+    channel_hop_command: "sudo /sbin/iwconfig {interface} channel {channel}"
+    channel_hop_interval: 1
+  }
+]
+```
+
+In this case, we have the first adapter (interface name `wlx00c0ca971201` from `ifconfig`) hop through channels 1, 6 and 11, switching to a new channel every second. The second adapter (`wlx00c0ca546d6c`) is switching through the remaining 2.4 GHz channels. The reason we are splitting the channels up like this is that in North America, channels 1, 6 and 11 are not overlapping and preferred by many devices. We will simply catch the most frames this way. See also [List of WLAN Channels on Wikipedia](https://en.wikipedia.org/wiki/List_of_WLAN_channels).
+
+All adapters should support all 2.4 GHz channels. In practice, you will also want to monitor the 5 GHz spectrum (See [[Requirements]] to find a list of tested adapters and the spectrum they support) and you can find the support channel numbers like this:
+
+```
+$ iwlist wlan0 channel
+wlx00c0ca546d6c 32 channels in total; available frequencies :
+                Channel 01 : 2.412 GHz
+                Channel 02 : 2.417 GHz
+                Channel 03 : 2.422 GHz
+                Channel 04 : 2.427 GHz
+                Channel 05 : 2.432 GHz
+                Channel 06 : 2.437 GHz
+                Channel 07 : 2.442 GHz
+                Channel 08 : 2.447 GHz
+                Channel 09 : 2.452 GHz
+                Channel 10 : 2.457 GHz
+                Channel 11 : 2.462 GHz
+                Channel 12 : 2.467 GHz
+                Channel 13 : 2.472 GHz
+                Channel 14 : 2.484 GHz
+                Channel 36 : 5.18 GHz
+                Channel 38 : 5.19 GHz
+                Channel 40 : 5.2 GHz
+                Channel 44 : 5.22 GHz
+                Channel 46 : 5.23 GHz
+                Channel 48 : 5.24 GHz
+                Channel 52 : 5.26 GHz
+                Channel 54 : 5.27 GHz
+                Channel 56 : 5.28 GHz
+                Channel 60 : 5.3 GHz
+                Channel 62 : 5.31 GHz
+                Channel 64 : 5.32 GHz
+                Channel 100 : 5.5 GHz
+                Channel 102 : 5.51 GHz
+                Channel 104 : 5.52 GHz
+                Channel 108 : 5.54 GHz
+                Channel 110 : 5.55 GHz
+                Channel 112 : 5.56 GHz
+                Current Frequency:2.432 GHz (Channel 5)
+```
+
+You can mix supported channels from a different spectrum in a channel list as you wish:
+
+```
+channels: [1,2,3,54,56,102,104,112]
+```
+
+Make sure that the user that runs nzyme is allowed to execute the `channel_hop_command` with `sudo` and without entering a password. See [[System Permissions]]. (This works on Raspbian based systems out of the box because `sudo` never requires a password for any command. Consider hardening the system.)
