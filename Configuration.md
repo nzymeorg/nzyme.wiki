@@ -27,3 +27,16 @@ database_path: "postgresql://localhost:5432/nzyme?user=nzyme&password=YOUR_PASSW
 In this case, nzyme is instructed to connect to a PostgreSQL server running on `localhost` at port 5432. The value `nzyme` behind the first `/` is the database name. The connection uses the URL parameters `user` and  `password` for authentication.
 
 Do you have other connection requirements? Open an issue, and we can potentially extend this documentation.
+
+
+### `general.fetch_ouis`
+
+If enabled, nzyme downloads and regularly updates a [list of OUIs from the IEEE web servers](http://standards-oui.ieee.org/oui/oui.txt). This list is parsed, cleaned up and then kept in memory for vendor lookups.
+
+The OUI list allows nzyme to tell you what vendor a MAC address or BSSID belongs to.
+
+With this flag set to `false`, nzyme does not download the list, and all vendor information is always set to `unknown`.
+
+Note that the initial download can take a while because the list is extensive. Nzyme does not start full operation until the list download finished or a timeout is reached.
+
+OUI stands for *organizationally unique identifier* and describes the first part of a MAC address. For example, in the MAC address `E0:33:8E:36:AC:FA`, the OUI is `E0:33:8E` and stands for Apple, Inc.
