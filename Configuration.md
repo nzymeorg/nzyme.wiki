@@ -169,4 +169,36 @@ Think about your environment, the threat model, and set up the `802_11_monitors`
 
 ### `802_11_networks`
 
-TODO
+A list of all your 802.11/WiFi networks. This means all the networks under your control that you want to monitor. Think of this as the state of your WiFi setup that you consider normal or not under attack.
+
+It is recommended to leave this list empty during your first steps with nzyme. Once you feel like nzyme is running stable, add your networks using information that nzyme should have already collected.
+
+Here is an example network:
+
+```
+{
+  ssid: mywifinetwork
+  channels: [1,2,3,4,5,6,7,8,9,10,11,12,13]
+  security: [WPA2-PSK-CCMP]
+  beacon_rate: 40
+  bssids: [
+    {
+      address: "f0:9f:c2:dd:18:f6",
+      fingerprints: [ 8ba95bfb6207749c01479235017a76b15ad63c387fd0bcc74593388f81326ca0 ]
+    }
+    {
+      address: "f0:9f:c2:dd:cc:27 ",
+      fingerprints: [ 8ba95bfb6207749c01479235017a76b15ad63c387fd0bcc74593388f81326ca0 ]
+    }
+  ]
+}
+```
+
+Let's go over the elements of this network:
+
+* `ssid`: The network name.
+* `channels`: List of channels that your network operates on. Nzyme will raise an alert if it records any frames advertising your network on any other channel. If you are unsure what channels your network operates on, look at the networks list in the nzyme web interface. Note that some access points will dynamically switch channels based on RF congestion so be prepared for more channels to pop up over time.
+* `security`: List of strings describing the available security mechanisms that the network supports and allows. Simply copy it from the nzyme web interface networks list. For example, `WPA2-PSK-CCMP` means that the network supports WPA2 with a pre-shared key and CCM mode protocol. There are many combinations and nzyme builds this string for you, ready to copy and paste it. Nzyme will raise an alert if it records any frames advertising your network with a different security configuration.
+* `beacon_rate`: A number representing what frequency your access points are sending `beacon` frames in. A `beacon` frame is the kind of frame that access points to announce that they are serving a network. The list of networks in range is built using received `beacon` frames. An attacker trying to lure victims into her [evil-twin](https://en.wikipedia.org/wiki/Evil_twin_(wireless_networks)) access point could send `beacon` frames, but can't stop your access points from sending their legitimate `beacon` frames. This will lead to and increase in the `beacon_rate` and an alarm is raised by nzyme. Note that the chance of success highly depends on how close you can get the `beacon_rate` to the effective beacon frequency. Unfortunately, the beacon frequency can fluctuate and the more it fluctuates, the harder it is to find a good `beacon_rate` setting. The parameter is mandatory but you can always disable the alert completely if you are receiving false positives. A chart of the beacon frequency of the last 24 hours can be found on the network detail page in the nzyme web interface.
+
+You see that you will possibly copy a lot of information here. Make sure to verify everything you copy with the actual settings of your access points. You don't want to define a compromised state of the network in case you are currently under attack already. 
