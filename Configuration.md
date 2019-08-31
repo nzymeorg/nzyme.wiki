@@ -26,6 +26,8 @@ database_path: "postgresql://localhost:5432/nzyme?user=nzyme&password=YOUR_PASSW
 
 In this case, nzyme is instructed to connect to a PostgreSQL server running on `localhost` at port 5432. The value `nzyme` behind the first `/` is the database name. The connection uses the URL parameters `user` and  `password` for authentication.
 
+The [[Installation]] page describes how to set up PostgreSQL for nzyme.
+
 Do you have other connection requirements? Open an issue, and we can potentially extend this documentation.
 
 
