@@ -15,7 +15,7 @@ You can be alerted if a device advertises your network with an unexpected finger
 Please follow the documentation for each alert type:
 
 * [[UNEXPECTED_FINGERPRINT|Alert Guidance: UNEXPECTED_FINGERPRINT]]
-* [[KNOWN_BANDIT|Alert Guidance: KNOWN_BANDIT]]
+* [[BANDIT_CONTACT|Alert Guidance: BANDIT_CONTACT]]
 
 ## How exactly are fingerprints calculated?
 
