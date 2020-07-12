@@ -20,11 +20,11 @@ This guide assumes that you are starting with a fresh image of [Raspbian Buster 
 Install Java and verify it is available. Note that the exact revision and build does not matter.
 
 ```
-$ sudo apt update && sudo apt install openjdk-8-jre-headless
+$ sudo apt update && sudo apt install openjdk-11-jre-headless
 $ java -version
-openjdk version "1.8.0_212"
-OpenJDK Runtime Environment (build 1.8.0_212-8u212-b01-1+rpi1-b01)
-OpenJDK Client VM (build 25.212-b01, mixed mode)
+openjdk version "11.0.7" 2020-04-14
+OpenJDK Runtime Environment (build 11.0.7+10-post-Ubuntu-3ubuntu1)
+OpenJDK 64-Bit Server VM (build 11.0.7+10-post-Ubuntu-3ubuntu1, mixed mode, sharing)
 ```
 
 Also install `libpcap`. We will use this library to interface with your WiFi adapters.
